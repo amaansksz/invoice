@@ -1,0 +1,55 @@
+{% extends 'billing/base.html' %}
+
+{% block content %}
+<section class="invoice card" id="print-area">
+    <div class="invoice-head">
+        <div>
+            <div class="logo-circle">{{ company.logo_text|default:'SC' }}</div>
+            <h2>{{ company.name|default:'Sabir Constructions' }}</h2>
+            <p>{{ company.address }}</p>
+            <p>{{ company.phone }} {% if company.email %}| {{ company.email }}{% endif %}</p>
+        </div>
+        <div>
+            <h3>Invoice {{ invoice.invoice_number }}</h3>
+            <p>Date: {{ invoice.created_at }}</p>
+        </div>
+    </div>
+
+    <hr>
+
+    <h3>Bill To</h3>
+    <p><strong>{{ invoice.client_name }}</strong></p>
+    {% if invoice.client_company %}<p>{{ invoice.client_company }}</p>{% endif %}
+    <p>{{ invoice.client_address }}</p>
+    <p>{{ invoice.client_phone }}</p>
+    {% if invoice.client_email %}<p>{{ invoice.client_email }}</p>{% endif %}
+    {% if invoice.client_gst_no %}<p>GST: {{ invoice.client_gst_no }}</p>{% endif %}
+
+    <table>
+        <thead>
+            <tr><th>Description</th><th>Qty</th><th>Unit Price</th><th>Total</th></tr>
+        </thead>
+        <tbody>
+            {% for item in invoice.items.all %}
+            <tr>
+                <td>{{ item.description }}</td>
+                <td>{{ item.quantity }}</td>
+                <td>Rs. {{ item.unit_price }}</td>
+                <td>Rs. {{ item.line_total }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <h3 class="right">Grand Total: Rs. {{ invoice.subtotal }}</h3>
+
+    <div class="stamp">
+        <strong>SABIR CONSTRUCTIONS</strong>
+        <p>Authorized Stamp</p>
+    </div>
+</section>
+
+<div class="actions">
+    <button class="button" onclick="window.print()">Print / Save as PDF</button>
+</div>
+{% endblock %}
