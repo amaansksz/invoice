@@ -1,0 +1,32 @@
+{% extends 'billing/base.html' %}
+
+{% block content %}
+<section class="card">
+    <h2>Recent Invoices</h2>
+    <a class="button" href="{% url 'invoice_create' %}">Create Invoice</a>
+    <table>
+        <thead>
+            <tr>
+                <th>Invoice #</th>
+                <th>Date</th>
+                <th>Client</th>
+                <th>Total</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for invoice in invoices %}
+            <tr>
+                <td>{{ invoice.invoice_number }}</td>
+                <td>{{ invoice.created_at }}</td>
+                <td>{{ invoice.client_name }}</td>
+                <td>Rs. {{ invoice.subtotal }}</td>
+                <td><a href="{% url 'invoice_detail' invoice.pk %}">Open</a></td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="5">No invoices yet.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</section>
+{% endblock %}

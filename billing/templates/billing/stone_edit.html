@@ -1,0 +1,12 @@
+{% extends 'billing/base.html' %}
+
+{% block content %}
+<section class="card small">
+    <h2>Edit {{ stone.name }}</h2>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button class="button" type="submit">Save</button>
+    </form>
+</section>
+{% endblock %}

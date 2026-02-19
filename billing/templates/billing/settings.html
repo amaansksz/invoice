@@ -1,0 +1,48 @@
+{% extends 'billing/base.html' %}
+
+{% block content %}
+<section class="grid-2">
+    <div class="card">
+        <h2>Company Details</h2>
+        <form method="post">
+            {% csrf_token %}
+            {{ company_form.as_p }}
+            <button class="button" type="submit" name="save_company">Save Company</button>
+        </form>
+    </div>
+
+    <div class="card">
+        <h2>Add Stone Type & Price</h2>
+        <form method="post">
+            {% csrf_token %}
+            {{ stone_form.as_p }}
+            <button class="button" type="submit" name="add_stone">Add</button>
+        </form>
+
+        <h3>Configured Stones</h3>
+        <table>
+            <thead>
+                <tr><th>Name</th><th>Unit</th><th>Price</th><th>Action</th></tr>
+            </thead>
+            <tbody>
+                {% for stone in stones %}
+                <tr>
+                    <td>{{ stone.name }}</td>
+                    <td>{{ stone.unit }}</td>
+                    <td>Rs. {{ stone.price_per_unit }}</td>
+                    <td>
+                        <a href="{% url 'stone_edit' stone.pk %}">Edit</a>
+                        <form method="post" action="{% url 'stone_delete' stone.pk %}" class="inline-form">
+                            {% csrf_token %}
+                            <button class="link-btn" type="submit">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="4">No stone types added.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}
